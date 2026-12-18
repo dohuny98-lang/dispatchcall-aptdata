@@ -5,7 +5,7 @@
 
 - 소유: `dohuny98-lang` · 공개(Public) · 브랜치 `main`
 - 앱이 읽는 주소: `https://raw.githubusercontent.com/dohuny98-lang/dispatchcall-aptdata/main/`
-- 현재 판: `2026 v2.05.04` · 기준일 `2026-12-18`
+- 현재 판: `2026 v2.05.04` · 기준일 `2026-12-19`
 
 ## 폴더 구조
 
@@ -56,7 +56,7 @@ move_in, total_households, pyeong_rows[{type,households,note}], dongho{status,ma
 plans[], kapt_code, bjdong_code, kapt_matches[](전유부 요약 포함), excl[](평형별 전유부 대표 전용면적),
 units_meta, l140_band{body,tags,pyeong_rows,site_photos,url,date,extra_texts,photo_captions}, generated_at`
 
-- `grade`: 전유부 반영 후 등급(A 112 · C 1 · 없음 4).
+- `grade`: 전유부 반영 후 등급(A 113 · C 0 · 없음 4).
 - `excl[]`: 전유부 확보 평형의 대표 전용면적(`m2`, `units`, `shared_with`(같은 면적의 A/B형)) — 팝업에 `전유부 확정 (전용 84.9㎡)` 로 표시.
 - **평면도(`floorplan`) 없음** · 동호수 배치도는 **JSON(`dongho.map`)만** 유지하고 이미지 목록(`images`)은 싣지 않습니다.
 - `plans[]` 는 `api/siteplan` 으로 내려가는 단지 배치도 파일명(기존 `siteplans/` · 조감도 호환).

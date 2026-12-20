@@ -5,15 +5,15 @@
 
 - 소유: `dohuny98-lang` · 공개(Public) · 브랜치 `main`
 - 앱이 읽는 주소: `https://raw.githubusercontent.com/dohuny98-lang/dispatchcall-aptdata/main/`
-- 현재 판: `2026 v2.05.04` · 기준일 `2026-12-19`
+- 현재 판: `2026 v2.05.04` · 기준일 `2026-12-21`
 
 ## 폴더 구조
 
 ```
 manifest.json                       인덱스(버전·센터/지역 목록·파일별 sha256/bytes)
 standards.json                      중부지사 공통 기준 데이터 5종 (관리: 세아)
-data/<sigungu_code>/master.json     시군구 경량 마스터 ≤100KB (단지 목록·주소 인덱스·정규화 키·dong_index)
-data/<sigungu_code>/detail/<id>.json  단지별 상세 ≤190KB (평형·동호수표·배치도 목록·전유부 요약·L140 밴드 특성)
+data/<sigungu_code>/master.json     시군구 경량 마스터 (단지 목록·주소 인덱스·정규화 키·dong_index·좌표 lat/lng; 2026-12-21 현재 3.1~209KB, 앱은 100KB 조각으로 전송)
+data/<sigungu_code>/detail/<id>.json  단지별 상세 ≤190KB (평형·동호수표·배치도 목록·전유부 요약·L140 밴드 특성·좌표 lat/lng)
 ```
 
 ### 담당
@@ -34,7 +34,9 @@ data/<sigungu_code>/detail/<id>.json  단지별 상세 ≤190KB (평형·동호�
 | `unassigned[]` | 시군구가 없는 항목(예: L140 입주예정 집계 글 — 단일 단지 아님) |
 | `counts` | 센터·시군구·지역·단지·상세 건수 |
 
-## data/<code>/master.json (≤ 100,000B)
+## data/<code>/master.json
+
+> 2026-12-21 좌표(`lat`·`lng`) 탑재 후 파일 크기 3,139~209,098B. 7개 시군구(평택·원주·화성 동탄구·용인 기흥구·성남 분당구·강남구·용인 수지구)가 100KB를 넘지만 앱은 100KB 단위 조각(`api/aptref?v=2&i=`)으로 내려받으므로 호환에 문제 없습니다.
 
 ```
 {format:2, schema:"aptref-2", norm:"aptcore/3", version, generated_at,
@@ -42,9 +44,11 @@ data/<sigungu_code>/detail/<id>.json  단지별 상세 ≤190KB (평형·동호�
  dong_index:{행정동/읍면리 토큰 → 시군구코드},
  addr_index:{카드 주소 표기(단지 부분) → complex_ref_id},
  nk_index:{정규화 키(공백제거·시/동 토큰 제거) → id | [ids]},
- complexes:[{id, post_id, n(이름), sg, g(등급), p(배치도 유무), u(세대수), mi(입주), d(동), a(별칭[]), k(정규화 키[])}],
+ complexes:[{id, post_id, n(이름), sg, g(등급), p(배치도 유무), u(세대수), mi(입주), d(동), a(별칭[]), k(정규화 키[]), lat(위도), lng(경도)}],
  stats:{…}}
 ```
+
+- `lat`·`lng`: WGS84 위도·경도(숫자형, 소수점 6자리 반올림). 4,690단지 전건 채움.
 
 - `addr_index` 는 기존 `complex_ref.json` 의 관측 표기를 그대로 이어받되, **동·호수(고객 주소)가 섞인 키는 제외**했습니다.
 - `nk_index` 값이 배열(2개 이상)이면 자동 매칭하지 않습니다(오매칭 방지 — 후보 목록 UI는 다음 판).
@@ -54,7 +58,10 @@ data/<sigungu_code>/detail/<id>.json  단지별 상세 ≤190KB (평형·동호�
 `id, post_id, name, aliases, sigungu, sigungu_code, dong, grade, prev_grade, grade_reason,
 move_in, total_households, pyeong_rows[{type,households,note}], dongho{status,map},
 plans[], kapt_code, bjdong_code, kapt_matches[](전유부 요약 포함), excl[](평형별 전유부 대표 전용면적),
-units_meta, l140_band{body,tags,pyeong_rows,site_photos,url,date,extra_texts,photo_captions}, generated_at`
+units_meta, l140_band{body,tags,pyeong_rows,site_photos,url,date,extra_texts,photo_captions},
+lat, lng, generated_at`
+
+- `lat`·`lng`: WGS84 위도·경도(숫자형, 소수점 6자리 반올림). `master.json` 의 해당 단지 값과 동일합니다.
 
 - `grade`: 전유부 반영 후 등급(A 113 · C 0 · 없음 4).
 - `excl[]`: 전유부 확보 평형의 대표 전용면적(`m2`, `units`, `shared_with`(같은 면적의 A/B형)) — 팝업에 `전유부 확정 (전용 84.9㎡)` 로 표시.

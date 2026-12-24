@@ -14,6 +14,7 @@ manifest.json                       인덱스(버전·센터/지역 목록·파�
 standards.json                      중부지사 공통 기준 데이터 5종 (관리: 세아)
 data/<sigungu_code>/master.json     시군구 경량 마스터 (단지 목록·주소 인덱스·정규화 키·dong_index·좌표 lat/lng; 2026-12-21 현재 3.1~209KB, 앱은 100KB 조각으로 전송)
 data/<sigungu_code>/detail/<id>.json  단지별 상세 ≤190KB (평형·동호수표·배치도 목록·전유부 요약·L140 밴드 특성·좌표 lat/lng)
+data/<sigungu_code>/groundwater.json.gz  지하수 관정 좌표 인덱스(선택, 34개 시군구에만 존재 · master와 분리 · 좌표만 수록)
 ```
 
 ### 담당
@@ -29,7 +30,7 @@ data/<sigungu_code>/detail/<id>.json  단지별 상세 ≤190KB (평형·동호�
 | `version` / `data_date` / `updated_at` | 데이터 판·기준일·생성 시각(ISO 8601) |
 | `headquarters` | `중부지사` |
 | `centers[]` | 중부지사 5개 센터(남서울·수원·평택·원주·강릉)와 각 센터 담당 시군구 52개 코드 (`regions[]` 의 `data: true/false` 가 적재 여부) |
-| `regions.<code>` | 해당 시군구의 `master`(file/bytes/sha256)와 `details[]`(id별 file/bytes/sha256) |
+| `regions.<code>` | 해당 시군구의 `master`(file/bytes/sha256)와 `details[]`(id별 file/bytes/sha256). 자료가 있는 시군구에는 `groundwater`(file/bytes/sha256/updated_at/radius_m/source)가 선택 필드로 추가됨 |
 | `standards` | `standards.json` 의 file/bytes/sha256/version/owner |
 | `unassigned[]` | 시군구가 없는 항목(예: L140 입주예정 집계 글 — 단일 단지 아님) |
 | `counts` | 센터·시군구·지역·단지·상세 건수 |
@@ -67,6 +68,21 @@ lat, lng, generated_at`
 - `excl[]`: 전유부 확보 평형의 대표 전용면적(`m2`, `units`, `shared_with`(같은 면적의 A/B형)) — 팝업에 `전유부 확정 (전용 84.9㎡)` 로 표시.
 - **평면도(`floorplan`) 없음** · 동호수 배치도는 **JSON(`dongho.map`)만** 유지하고 이미지 목록(`images`)은 싣지 않습니다.
 - `plans[]` 는 `api/siteplan` 으로 내려가는 단지 배치도 파일명(기존 `siteplans/` · 조감도 호환).
+
+## data/<code>/groundwater.json.gz (지하수 관정 좌표 인덱스)
+
+시군구 코드별로 **지하수 관정(우물) 좌표만** 담은 경량 인덱스입니다. `master.json`·`detail/*.json`(아파트 기준자료)과 분리돼 있고, `manifest.json` 의 `regions.<code>.groundwater` 가 같은 시군구 파일을 가리킵니다(시군구 자료 하나를 받으면 함께 딸려 오는 구조).
+
+```
+{"v":1,"sg":"41220","radius_m":300,"source":"data.go.kr/15067867(KRC 2024)","points":[[lat,lon],...]}
+```
+
+- `points`: `[위도, 경도]` WGS84 소수 5자리(약 1.1m 정밀도), 위도 오름차순. 좌표 외 주소·지번·허가번호·관정 ID 등은 넣지 않습니다(PII 0건).
+- 출처: 공공데이터포털 `data.go.kr/15067867` 한국농어촌공사 「지하수 관정현황」(2024-12-31, SHP EPSG:5186 → WGS84 변환, 이용허락 제한 없음). KRC 1차분 부분 인덱스이며 도시 지역 등 18개 시군구에는 파일이 없습니다(관정 0이 아니라 자료 없음).
+- 반영 범위(2026-12-24): 34개 시군구 · **81,098좌표** · 총 413,390B. 파일별 최소 135B(41113) ~ 최대 38,721B(43760 괴산군), 평택 41220 = 19,719B · 3,814점.
+- `manifest.json` 등재 필드(6개): `file`(`data/{sg}/groundwater.json.gz`) · `bytes` · `sha256`(gzip 파일 기준) · `updated_at`(ISO 8601 KST) · `radius_m`(300) · `source`(`data.go.kr/15067867`).
+- 원본 좌표 이상치 1점은 제외: 화성시 동탄구(41597) `well_id 41590130000006`(청계동 651-1606)은 원본 SHP 좌표 `tm_y 5111334.0` 오타로 위도 78.51이 나와, 도 님 승인(2026-12-24)에 따라 빼고 재생성(41597: 15점 · 221B).
+- 원본 CSV(`work/groundwater/krc_52_wgs84.csv`)는 지번·관정 ID가 있어 저장소에 올리지 않습니다.
 
 ## standards.json (관리: 세아)
 

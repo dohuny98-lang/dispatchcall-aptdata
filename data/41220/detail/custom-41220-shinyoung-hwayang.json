@@ -1,0 +1,177 @@
+{
+  "format": 2,
+  "schema": "aptref-detail",
+  "id": "custom-41220-shinyoung-hwayang",
+  "post_id": null,
+  "name": "신영지웰 평택화양",
+  "aliases": [
+    "신영지웰평택화양",
+    "지웰 평택화양",
+    "화양지구 신영지웰",
+    "현덕면 신영지웰",
+    "신영지웰 화양"
+  ],
+  "sigungu": "평택시",
+  "sigungu_code": "41220",
+  "dong": "현덕면 화양리",
+  "grade": "A",
+  "prev_grade": "없음",
+  "grade_reason": "신영 공식 분양 홈페이지 단지·동호수 배치도·청약홈 모집공고 원문 교차 검증 완료 (10개 동 999세대 100% 일치 · 사용승인 전 전유부 미등재)",
+  "move_in": "27년 4월 입주 예정 (입주지정기간 미공고)",
+  "total_households": 999,
+  "pyeong_rows": [
+    {
+      "type": "84A",
+      "households": 341,
+      "note": "전용 84.9600㎡ / 공급 112.5794㎡"
+    },
+    {
+      "type": "84B",
+      "households": 300,
+      "note": "전용 84.7800㎡ / 공급 112.6475㎡"
+    },
+    {
+      "type": "84C",
+      "households": 112,
+      "note": "전용 84.9500㎡ / 공급 112.3271㎡"
+    },
+    {
+      "type": "84D",
+      "households": 246,
+      "note": "전용 84.7300㎡ / 공급 112.7359㎡"
+    }
+  ],
+  "dongho": {
+    "status": "A",
+    "map": {
+      "101": {
+        "01": "84D",
+        "02": "84B",
+        "03": "84B",
+        "04": "84C",
+        "05": "84C"
+      },
+      "102": {
+        "01": "84D",
+        "02": "84B",
+        "03": "84B",
+        "04": "84C",
+        "05": "84C"
+      },
+      "103": {
+        "01": "84D",
+        "02": "84B",
+        "03": "84A",
+        "04": "84A"
+      },
+      "104": {
+        "01": "84D",
+        "02": "84B",
+        "03": "84A",
+        "04": "84A"
+      },
+      "105": {
+        "01": "84D",
+        "02": "84B",
+        "03": "84A",
+        "04": "84A"
+      },
+      "106": {
+        "01": "84D",
+        "02": "84B",
+        "03": "84A",
+        "04": "84A"
+      },
+      "107": {
+        "01": "84D",
+        "02": "84B",
+        "03": "84A",
+        "04": "84A"
+      },
+      "108": {
+        "01": "84D",
+        "02": "84B",
+        "03": "84A",
+        "04": "84A"
+      },
+      "109": {
+        "01": "84D",
+        "02": "84B",
+        "03": "84A",
+        "04": "84A"
+      },
+      "110": {
+        "01": "84D",
+        "02": "84B",
+        "03": "84A",
+        "04": "84A"
+      }
+    }
+  },
+  "plans": [
+    {
+      "label": "단지배치도·동호수배치도",
+      "url": "https://sales.g-well.co.kr/hy9-1/img/pre/complex.jpg"
+    }
+  ],
+  "kapt_code": null,
+  "bjdong_code": "4122037023",
+  "kapt_matches": [],
+  "excl": [
+    {
+      "pt": "84A",
+      "size_m2": 85,
+      "m2": 84.96,
+      "m2_values": [
+        84.96
+      ],
+      "units": 341,
+      "shared_with": []
+    },
+    {
+      "pt": "84B",
+      "size_m2": 85,
+      "m2": 84.78,
+      "m2_values": [
+        84.78
+      ],
+      "units": 300,
+      "shared_with": []
+    },
+    {
+      "pt": "84C",
+      "size_m2": 85,
+      "m2": 84.95,
+      "m2_values": [
+        84.95
+      ],
+      "units": 112,
+      "shared_with": []
+    },
+    {
+      "pt": "84D",
+      "size_m2": 85,
+      "m2": 84.73,
+      "m2_values": [
+        84.73
+      ],
+      "units": 246,
+      "shared_with": []
+    }
+  ],
+  "units_meta": {
+    "state": "summary",
+    "source": "applyhome+official",
+    "collected": 999
+  },
+  "l140_band": null,
+  "generated_at": "2026-12-30T17:40:00+09:00",
+  "lat": 36.972025,
+  "lng": 126.906587,
+  "road_addr": "경기도 평택시 현덕면 운정화양1로 100",
+  "sources": [
+    "https://sales.g-well.co.kr/hy9-1/",
+    "https://sales.g-well.co.kr/hy9-1/pre/cont01.asp",
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2024000216&pblancNo=2024000216"
+  ]
+}

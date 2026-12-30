@@ -1,0 +1,191 @@
+{
+  "format": 2,
+  "schema": "aptref-detail",
+  "id": "custom-41220-jinwi-parkview",
+  "post_id": null,
+  "name": "진위역 서희스타힐스 더 파크뷰",
+  "aliases": [
+    "진위역서희스타힐스더파크뷰",
+    "진위역 서희스타힐스",
+    "서희스타힐스 더 파크뷰",
+    "진위 서희스타힐스 더 파크뷰",
+    "갈곶리 서희스타힐스",
+    "더 파크뷰"
+  ],
+  "sigungu": "평택시",
+  "sigungu_code": "41220",
+  "dong": "진위면 갈곶리",
+  "grade": "",
+  "prev_grade": "없음",
+  "grade_reason": "공식 분양 홈페이지(starhills-jinwi.com) 단지배치도·청약홈 모집공고(1차 639세대·3차 53세대)로 17개 동·1,659세대·9개 주택형·입주예정 2027.02 확인 · 공식 동호수배치도 미공개(기존 공식 홈페이지 이미지 준비중)로 동호수표 없음",
+  "move_in": "27년 2월 입주 예정 (입주지정기간 미공고 · 사전점검 2026.11.14~11.15 업체 공개, 시공사 공식 안내문 미확인)",
+  "total_households": 1659,
+  "pyeong_rows": [
+    {
+      "type": "59A",
+      "households": 420,
+      "note": "전용 59.7537㎡ / 공급 79.3049㎡ · 전체 기준(사업개요) · 1차 일반분양 165"
+    },
+    {
+      "type": "59B",
+      "households": 426,
+      "note": "전용 59.7718㎡ / 공급 79.1417㎡ · 전체 기준(사업개요) · 1차 일반분양 161"
+    },
+    {
+      "type": "71A",
+      "households": 98,
+      "note": "전용 71.7849㎡ / 공급 94.1420㎡ · 전체 기준(사업개요) · 1차 일반분양 45"
+    },
+    {
+      "type": "71B",
+      "households": 294,
+      "note": "전용 71.7007㎡ / 공급 93.8458㎡ · 전체 기준(사업개요) · 1차 일반분양 105"
+    },
+    {
+      "type": "71C",
+      "households": 27,
+      "note": "전용 71.8200㎡ / 공급 94.1507㎡ · 전체 기준(사업개요) · 1차 일반분양 14"
+    },
+    {
+      "type": "71D",
+      "households": 161,
+      "note": "전용 71.4998㎡ / 공급 94.6473㎡ · 전체 기준(사업개요) · 1차 일반분양 52"
+    },
+    {
+      "type": "84A",
+      "households": 122,
+      "note": "전용 84.8277㎡ / 공급 110.3695㎡ · 전체 기준(사업개요) · 1차 일반분양 57"
+    },
+    {
+      "type": "84B",
+      "households": 95,
+      "note": "전용 84.7233㎡ / 공급 110.2712㎡ · 전체 기준(사업개요) · 1차 일반분양 34"
+    },
+    {
+      "type": "84C",
+      "households": 16,
+      "note": "전용 84.7927㎡ / 공급 111.2038㎡ · 전체 기준(사업개요) · 1차 일반분양 6"
+    }
+  ],
+  "dongho": {
+    "status": "",
+    "map": {}
+  },
+  "plans": [
+    {
+      "label": "단지배치도",
+      "url": "https://starhills-jinwi.com/assets/images/siteplan.webp"
+    }
+  ],
+  "kapt_code": null,
+  "bjdong_code": "4122031027",
+  "kapt_matches": [],
+  "excl": [
+    {
+      "pt": "59A",
+      "size_m2": 60,
+      "m2": 59.75,
+      "m2_values": [
+        59.7537
+      ],
+      "units": 420,
+      "shared_with": []
+    },
+    {
+      "pt": "59B",
+      "size_m2": 60,
+      "m2": 59.77,
+      "m2_values": [
+        59.7718
+      ],
+      "units": 426,
+      "shared_with": []
+    },
+    {
+      "pt": "71A",
+      "size_m2": 75,
+      "m2": 71.78,
+      "m2_values": [
+        71.7849
+      ],
+      "units": 98,
+      "shared_with": []
+    },
+    {
+      "pt": "71B",
+      "size_m2": 75,
+      "m2": 71.7,
+      "m2_values": [
+        71.7007
+      ],
+      "units": 294,
+      "shared_with": []
+    },
+    {
+      "pt": "71C",
+      "size_m2": 75,
+      "m2": 71.82,
+      "m2_values": [
+        71.82
+      ],
+      "units": 27,
+      "shared_with": []
+    },
+    {
+      "pt": "71D",
+      "size_m2": 75,
+      "m2": 71.5,
+      "m2_values": [
+        71.4998
+      ],
+      "units": 161,
+      "shared_with": []
+    },
+    {
+      "pt": "84A",
+      "size_m2": 85,
+      "m2": 84.83,
+      "m2_values": [
+        84.8277
+      ],
+      "units": 122,
+      "shared_with": []
+    },
+    {
+      "pt": "84B",
+      "size_m2": 85,
+      "m2": 84.72,
+      "m2_values": [
+        84.7233
+      ],
+      "units": 95,
+      "shared_with": []
+    },
+    {
+      "pt": "84C",
+      "size_m2": 85,
+      "m2": 84.79,
+      "m2_values": [
+        84.7927
+      ],
+      "units": 16,
+      "shared_with": []
+    }
+  ],
+  "units_meta": {
+    "state": "summary",
+    "source": "applyhome+official",
+    "collected": 1659
+  },
+  "l140_band": null,
+  "generated_at": "2026-12-30T17:40:00+09:00",
+  "lat": 37.124861,
+  "lng": 127.068146,
+  "road_addr": "경기도 평택시 진위면 엘지로 29",
+  "sources": [
+    "https://starhills-jinwi.com/pages/complex.html",
+    "https://starhills-jinwi.com/pages/overview.html",
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2023000280&pblancNo=2023000280",
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000199&pblancNo=2025000199"
+  ]
+}

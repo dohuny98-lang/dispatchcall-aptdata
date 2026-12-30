@@ -5,7 +5,7 @@
   "branch": "main",
   "version": "2026 v2.05.04",
   "data_date": "2026-12-23",
-  "updated_at": "2026-12-28T16:51:59+09:00",
+  "updated_at": "2026-12-30T15:55:33+09:00",
   "headquarters": {
     "id": "jungbu",
     "name": "중부지사"
@@ -422,14 +422,21 @@
       "name": "평택시",
       "center_id": "pyeongtaek",
       "center": "평택팀",
-      "updated_at": "2026-12-23T10:44:47+09:00",
-      "complexes": 312,
+      "updated_at": "2026-12-30T15:55:33+09:00",
+      "complexes": 313,
       "master": {
         "file": "data/41220/master.json",
-        "bytes": 232415,
-        "sha256": "ac1d74564ab15a32bde0ffd16e6720ba6a026782147ed719eecf59b0da8094f3"
+        "bytes": 234243,
+        "sha256": "efbfa19644c2e7b604e7995a7125d0f4b132d45101a0baeaa827518a98380b36"
       },
       "details": [
+        {
+          "id": "custom-41220-grandcentum",
+          "post_id": null,
+          "file": "data/41220/detail/custom-41220-grandcentum.json",
+          "bytes": 3324,
+          "sha256": "741347cab7a196e31edd819b50a8d798c243b98b700f02b2de064ac297b57e6c"
+        },
         {
           "id": "l140-143",
           "post_id": 143,
